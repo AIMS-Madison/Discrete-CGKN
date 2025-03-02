@@ -430,7 +430,6 @@ nnF.mse_loss(test_u[:, 1:], test_u_pred[:, :-1]).item()
 
 
 # CGKN for Data Assimilation
-st = time.time()
 test_mu_pred = torch.zeros(Ntest, 20, 64)
 with torch.no_grad():
     test_mu_z_pred, test_R_z_pred = CGFilter_Batch(cgkn,
@@ -447,9 +446,6 @@ test_mu_std_pred = torch.zeros(Ntest, 20, 64)
 with torch.no_grad():
     test_mu_std_pred[:, :, indices_u2] = uncertainty_net(test_u[: , :, indices_u1].to(device)).cpu()
 test_mu_std_pred[:, :, indices_u1] = 0
-et = time.time()
-time_DA = et - st
-print("DA Time:", time_DA)
 # np.savez(path_abs + "/Data/VBE_CGKN_DA.npz", mean=test_mu_pred, std=test_mu_std_pred)
 
 
@@ -505,3 +501,21 @@ len( torch.nn.utils.parameters_to_vector( cgkn.autoencoder.decoder.parameters() 
 # test_u_shortPred = test_u_shortPred.permute(1, 2, 0, 3).reshape(Ntest, -1, dim_u1+dim_u2)[:, :len(t)]
 # nnF.mse_loss(test_u, test_u_shortPred).item()
 
+
+# # CGKN for Data Assimilation
+# st = time.time()
+# for n in range(100):
+#     test_mu_pred = torch.zeros(1, 20, 64)
+#     with torch.no_grad():
+#         test_mu_z_pred, test_R_z_pred = CGFilter_Batch(cgkn,
+#                                                        sigma_hat.to(device),
+#                                                        test_u[n, :, indices_u1].unsqueeze(0).unsqueeze(-1).to(device),
+#                                                        torch.zeros(1, dim_z, 1).to(device),
+#                                                        0.01 * torch.eye(dim_z).repeat(1, 1, 1).to(device))
+#         test_mu_pred[:, :, indices_u2] = cgkn.autoencoder.decoder(test_mu_z_pred.squeeze(-1)).cpu()
+#
+#     # uncertainty_net for Uncertainty Quantification
+#     with torch.no_grad():
+#         uncertainty_net(test_u[[n]][: , :, indices_u1].to(device)).cpu()
+# et = time.time()
+# et - st

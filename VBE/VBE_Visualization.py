@@ -108,8 +108,10 @@ test_u_interp = np.load(path_abs + "/Data/VBE_Interp.npy")
 idx = 0
 si = 0
 ei = -1
-vmin = torch.min(test_u[si:ei])
-vmax = torch.max(test_u[si:ei])
+# vmin = torch.min(test_u[si:ei])
+# vmax = torch.max(test_u[si:ei])
+vmin = -1
+vmax = 1
 fig = plt.figure(figsize=(30, 15), constrained_layout=True)
 axs = fig.subplots(2, 2)
 c = axs[0, 0].pcolor(t[si:ei], gridx, test_u[idx, si:ei].T, cmap='magma', vmin=vmin, vmax=vmax)
@@ -131,6 +133,7 @@ axs[1,1].set_xlabel(r"$t$", fontsize=50)
 axs[1,1].set_title(r"\textbf{Interpolation}", fontsize=50)
 cbar = fig.colorbar(c, ax=axs)
 cbar.ax.tick_params(labelsize=40, length=15, width=3)
+cbar.set_ticks([-1, -0.75, -0.5, -0.25, 0, 0.25, 0.5, 0.75, 1])
 # fig.savefig(path_abs + "/Figs/VBE_DA_Pcolor.png")
 # fig.savefig(path_abs + "/Figs/VBE_DA_Pcolor.pdf")
 
@@ -182,7 +185,7 @@ fig.subplots_adjust(top=0.75) #, hspace=0.3, wspace=0.22
 
 
 
-# DA Fig.3 Time Series (24, 40)
+# DA Fig.3 Time Series (24, 40, 56)
 idx = 0
 pos_lst = [24, 40, 56]
 si = 0
@@ -226,4 +229,20 @@ lege.get_frame().set_linewidth(1)
 fig.subplots_adjust(top=0.85, wspace=0.5)
 # fig.savefig(path_abs + "/Figs/VBE_DA_TimeSeries.png")
 # fig.savefig(path_abs + "/Figs/VBE_DA_TimeSeries.pdf")
+
+
+
+
+
+
+
+# npz = np.load(path_abs + "/Data/(zw)VBE_analy_GPICs.npz")
+# mean = npz["mean_analy"].transpose(0, 2, 1)
+# std = npz["spread_analy"].transpose(0, 2, 1)
+# mean[:, 0, :] = npz["mean_prior"][:, :, 0]
+# mean[:, :, indices_u1] = test_u[:, :, indices_u1]
+# std[:, :, indices_u1] = 0
+# np.savez(path_abs + "/Data/VBE_EnKF.npz", mean=mean, std=std)
+
+
 
