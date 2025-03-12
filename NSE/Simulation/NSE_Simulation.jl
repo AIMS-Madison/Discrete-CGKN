@@ -1,3 +1,5 @@
+# The code is adapted from https://github.com/Ceyron/machine-learning-and-simulation/blob/main/english/simulation_scripts/kolmogorov_turbulence.jl
+
 using FFTW
 using Plots
 using ProgressMeter
